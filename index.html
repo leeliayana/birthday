@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Yaya 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lora:ital,wght@0,400;1,400&family=Quattrocento+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF8F3;
+    --blush: #F2D5C8;
+    --rose: #C97B6A;
+    --dusty: #D4A5A0;
+    --deep: #3A2820;
+    --sage: #B5C4B1;
+    --warm: #E8C8B8;
+    --gold: #C4965A;
+    --petal: #F7E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Quattrocento Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING PETALS BACKGROUND ─── */
+  .petals-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(242,213,200,0.45) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--dusty);
+    font-weight: 400;
+    margin-bottom: 36px;
+    animation: fadeSlideUp 1s ease 0.2s both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(72px, 18vw, 160px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 0.9;
+    margin-bottom: 8px;
+    animation: fadeSlideUp 1.1s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+  }
+
+  .hero-aka {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3vw, 20px);
+    font-weight: 400;
+    color: var(--dusty);
+    letter-spacing: 3px;
+    margin-bottom: 48px;
+    animation: fadeSlideUp 1.1s cubic-bezier(0.16,1,0.3,1) 0.55s both;
+  }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3.5vw, 26px);
+    color: var(--rose);
+    margin-bottom: 60px;
+    animation: fadeSlideUp 1.1s cubic-bezier(0.16,1,0.3,1) 0.7s both;
+  }
+
+  .balloons-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 60px;
+    animation: fadeSlideUp 1s ease 0.9s both;
+  }
+
+  .balloon {
+    font-size: 42px;
+    cursor: pointer;
+    display: inline-block;
+    animation: floatBalloon 4s ease-in-out infinite;
+    transition: transform 0.1s;
+    user-select: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.08));
+  }
+  .balloon:nth-child(2) { animation-delay: 0.6s; }
+  .balloon:nth-child(3) { animation-delay: 1.2s; }
+  .balloon:nth-child(4) { animation-delay: 1.8s; }
+  .balloon:nth-child(5) { animation-delay: 2.4s; }
+
+  .balloon.popped {
+    animation: popBurst 0.4s ease forwards;
+  }
+
+  .scroll-hint {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dusty);
+    animation: fadeSlideUp 1s ease 1.2s both, bobDown 2s ease-in-out 2.5s infinite;
+  }
+  .scroll-hint span { display: block; margin-top: 8px; font-size: 18px; }
+
+  /* ─── SECTION SHARED ─── */
+  .section {
+    padding: 100px 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 24px;
+  }
+
+  /* ─── TYPEWRITER SECTION ─── */
+  .typewriter-section {
+    background: linear-gradient(160deg, var(--petal) 0%, var(--cream) 100%);
+    border-top: 1px solid var(--warm);
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .typewriter-card {
+    background: white;
+    border-radius: 2px;
+    padding: 52px 48px;
+    box-shadow: 0 2px 40px rgba(58,40,32,0.07), 0 0 0 1px rgba(196,150,90,0.1);
+    position: relative;
+    text-align: left;
+  }
+
+  .typewriter-card::before {
+    content: '✦';
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: var(--gold);
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .typewriter-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  #typewriter-text {
+    font-family: 'Lora', serif;
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 2;
+    color: var(--deep);
+    opacity: 0.9;
+    min-height: 240px;
+    white-space: pre-wrap;
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--rose);
+    vertical-align: text-bottom;
+    animation: blinkCursor 0.8s step-end infinite;
+    margin-left: 1px;
+  }
+
+  .typewriter-signature {
+    margin-top: 32px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--dusty);
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .typewriter-btn {
+    display: block;
+    margin: 32px auto 0;
+    background: none;
+    border: 1px solid var(--dusty);
+    color: var(--rose);
+    font-family: 'Quattrocento Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: all 0.3s ease;
+  }
+  .typewriter-btn:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+  }
+
+  /* ─── SCRATCH CARD SECTION ─── */
+  .scratch-section {
+    background: var(--cream);
+  }
+
+  .scratch-intro {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--deep);
+    opacity: 0.7;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .scratch-wrapper {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(58,40,32,0.12), 0 0 0 1px var(--warm);
+    cursor: crosshair;
+  }
+
+  .scratch-reveal {
+    background: linear-gradient(135deg, var(--petal), #fff, var(--petal));
+    padding: 48px 36px;
+    text-align: center;
+    position: relative;
+  }
+
+  .reveal-icon { font-size: 52px; margin-bottom: 16px; }
+
+  .reveal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .reveal-text {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--deep);
+    opacity: 0.85;
+  }
+
+  .reveal-from {
+    margin-top: 24px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--dusty);
+  }
+
+  canvas#scratchCanvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: 16px;
+    touch-action: none;
+  }
+
+  .scratch-hint {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dusty);
+  }
+
+  .scratch-done-msg {
+    margin-top: 20px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--sage);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  /* ─── CONFETTI BURST ─── */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall linear forwards;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    padding: 80px 30px;
+    text-align: center;
+    background: var(--deep);
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 64px);
+    font-style: italic;
+    color: var(--warm);
+    margin-bottom: 12px;
+  }
+
+  .footer-wish {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--dusty);
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .footer-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 300px;
+    margin: 0 auto 40px;
+    color: var(--gold);
+  }
+  .footer-divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+
+  .footer-from {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatBalloon {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-16px) rotate(2deg); }
+  }
+  @keyframes popBurst {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.6); opacity: 0.6; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+  @keyframes blinkCursor {
+    0%, 100% { opacity: 1; } 50% { opacity: 0; }
+  }
+  @keyframes bobDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+  }
+  @keyframes petalDrift {
+    0% { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(80px); opacity: 0; }
+  }
+
+  /* Intersection observer reveal */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<canvas class="petals-canvas" id="petalsCanvas"></canvas>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <p class="eyebrow">A very special birthday</p>
+  <h1 class="hero-name">Aleeya</h1>
+  <p class="hero-aka">21 y/o &nbsp;✦&nbsp; 20/02/2005</p>
+  <p class="hero-subtitle">Happy Birthday, Yaya! 🌸</p>
+
+  <p class="hero-subtitle" style="font-size: 11px;">Click to pop them</p>
+  <div class="balloons-row">    
+    <span class="balloon" title="Click me!">🎈</span>
+    <span class="balloon">🌸</span>
+    <span class="balloon">🎀</span>
+    <span class="balloon">🌷</span>
+    <span class="balloon">🎈</span>
+  </div>
+
+  <p class="scroll-hint">Scroll to read your letter
+    <span>↓</span>
+  </p>
+</section>
+
+<!-- ══════════════ TYPEWRITER LETTER ══════════════ -->
+<section class="section typewriter-section">
+  <div class="section-inner">
+    <p class="section-label reveal-on-scroll">A letter, just for you</p>
+    <div class="typewriter-card reveal-on-scroll">
+      <h2 class="typewriter-heading">Dear Yaya,</h2>
+      <div id="typewriter-text"></div><span class="cursor-blink" id="blink-cursor"></span>
+      <p class="typewriter-signature" id="signature">— With love, Yana 💛</p>
+    </div>
+    <button class="typewriter-btn reveal-on-scroll" id="replayBtn" style="display:none;" onclick="startTypewriter()">Read again ↺</button>
+  </div>
+</section>
+
+<!-- ══════════════ SCRATCH CARD ══════════════ -->
+<section class="section scratch-section">
+  <div class="section-inner">
+    <p class="section-label reveal-on-scroll">A little something for you</p>
+    <h2 class="reveal-on-scroll" style="font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,40px);font-style:italic;color:var(--deep);margin-bottom:16px;">Scratch to reveal</h2>
+    <p class="scratch-intro reveal-on-scroll">There's a secret message hidden just for you.<br>Use your finger or mouse to uncover it. 🪙</p>
+
+    <div class="scratch-wrapper reveal-on-scroll" id="scratchWrapper">
+      <!-- Hidden message underneath -->
+      <div class="scratch-reveal" id="scratchReveal">
+        <div class="reveal-icon">💛</div>
+        <p class="reveal-title">You are never alone.</p>
+        <p class="reveal-text">
+          No matter how far, how long, or how quiet things get between us —
+          I am here. When you feel lost, when the brightness feels like too much to carry,
+          when you need to just be human for a moment — come to me.
+          I won't ask you to perform. I will only ask you to rest.
+        </p>
+        <p class="reveal-from">— Yana, always 🌸</p>
+      </div>
+      <!-- Scratch overlay canvas -->
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <p class="scratch-hint" id="scratchHint">✦ &nbsp; scratch here &nbsp; ✦</p>
+    <p class="scratch-done-msg" id="scratchDone">✦ &nbsp; Now you know. &nbsp; ✦</p>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="footer-name">Happy Birthday, Yaya 🌷</div>
+  <p class="footer-wish">
+    May every day bring you joy you deserve,<br>
+    and may you always know someone is rooting for you.
+  </p>
+  <div class="footer-divider">
+    <div class="footer-divider-line"></div>
+    <span>✦</span>
+    <div class="footer-divider-line"></div>
+  </div>
+  <p class="footer-from">With love · Liana</p>
+</footer>
+
+<script>
+// ─── FLOATING PETALS ───────────────────────────────────────────────
+const petalsCanvas = document.getElementById('petalsCanvas');
+const pCtx = petalsCanvas.getContext('2d');
+let petals = [];
+function resizePetals() {
+  petalsCanvas.width = window.innerWidth;
+  petalsCanvas.height = window.innerHeight;
+}
+resizePetals();
+window.addEventListener('resize', resizePetals);
+
+function createPetal() {
+  return {
+    x: Math.random() * petalsCanvas.width,
+    y: -30,
+    size: Math.random() * 10 + 5,
+    speedY: Math.random() * 0.8 + 0.3,
+    speedX: (Math.random() - 0.5) * 0.5,
+    rotation: Math.random() * 360,
+    rotSpeed: (Math.random() - 0.5) * 1.5,
+    opacity: Math.random() * 0.4 + 0.2,
+    color: ['#F2D5C8','#D4A5A0','#E8C8B8','#B5C4B1','#C97B6A'][Math.floor(Math.random()*5)]
+  };
+}
+
+for (let i = 0; i < 20; i++) {
+  const p = createPetal();
+  p.y = Math.random() * petalsCanvas.height;
+  petals.push(p);
+}
+
+function animatePetals() {
+  pCtx.clearRect(0,0,petalsCanvas.width,petalsCanvas.height);
+  petals.forEach((p, i) => {
+    p.y += p.speedY;
+    p.x += p.speedX + Math.sin(p.y * 0.01) * 0.3;
+    p.rotation += p.rotSpeed;
+    if (p.y > petalsCanvas.height + 30) petals[i] = createPetal();
+
+    pCtx.save();
+    pCtx.translate(p.x, p.y);
+    pCtx.rotate(p.rotation * Math.PI / 180);
+    pCtx.globalAlpha = p.opacity;
+    pCtx.fillStyle = p.color;
+    pCtx.beginPath();
+    pCtx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+    pCtx.fill();
+    pCtx.restore();
+  });
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+// ─── BALLOONS POP + CONFETTI ────────────────────────────────────────
+const balloons = document.querySelectorAll('.balloon');
+const confettiColors = ['#F2D5C8','#C97B6A','#B5C4B1','#C4965A','#D4A5A0','#3A2820'];
+
+function spawnConfetti(x, y, count = 18) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${x}px; top:${y}px;
+      background:${confettiColors[Math.floor(Math.random()*confettiColors.length)]};
+      width:${Math.random()*8+4}px;
+      height:${Math.random()*8+4}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation-duration:${Math.random()*0.8+0.6}s;
+      animation-delay:${Math.random()*0.2}s;
+      transform-origin:center;
+    `;
+    const angle = (Math.random() * 360) * Math.PI / 180;
+    const dist = Math.random() * 120 + 40;
+    el.style.setProperty('--tx', Math.cos(angle)*dist + 'px');
+    el.style.setProperty('--ty', Math.sin(angle)*dist + 'px');
+    // override animation for spread
+    el.style.animation = `none`;
+    document.body.appendChild(el);
+
+    const startX = x, startY = y;
+    const tx = Math.cos(angle)*dist, ty = Math.sin(angle)*dist;
+    let start = null;
+    const dur = Math.random()*600+500;
+    function step(ts) {
+      if (!start) start = ts;
+      const p = Math.min((ts-start)/dur, 1);
+      const ease = 1 - Math.pow(1-p, 3);
+      el.style.transform = `translate(${tx*ease}px, ${ty*ease + p*p*120}px) rotate(${p*360}deg)`;
+      el.style.opacity = 1 - p;
+      if (p < 1) requestAnimationFrame(step);
+      else el.remove();
+    }
+    requestAnimationFrame(step);
+  }
+}
+
+balloons.forEach(b => {
+  b.addEventListener('click', function(e) {
+    if (this.classList.contains('popped')) return;
+    this.classList.add('popped');
+    spawnConfetti(e.clientX, e.clientY, 22);
+    setTimeout(() => { this.style.visibility = 'hidden'; }, 400);
+  });
+});
+
+// ─── TYPEWRITER ─────────────────────────────────────────────────────
+const fullText = `I am grateful for having you as a friend.
+
+The world sees you as bright, friendly, full of laughter and warmth. And you truly are all of those things. But I also see this: behind that sunshine, you are still human. You have your own worries, your own quiet struggles, your own moments of feeling lost.
+
+I think sometimes, being the bright one — the one everyone leans on — can feel like a kind of loneliness that nobody notices. Like you have to hold your character together even when you just want to fall apart a little.
+
+So I want you to know: you don't have to do that with me. Come as you are. I will not judge. I will not try to fix you. I will simply be here — a place where you can rest, be real, be you.
+
+Lean on me whenever you need to. I mean it.
+
+I wish you a life full of success, quiet joy, and moments that make you feel exactly where you're meant to be. Happy Birthday, Love. 🌸
+Happy Ramadhan Kareem! 😝`;
+
+let typeInterval = null;
+let typeIndex = 0;
+let typewriterStarted = false;
+
+function startTypewriter() {
+  const el = document.getElementById('typewriter-text');
+  const sig = document.getElementById('signature');
+  const btn = document.getElementById('replayBtn');
+  const cursor = document.getElementById('blink-cursor');
+  el.textContent = '';
+  sig.style.opacity = '0';
+  btn.style.display = 'none';
+  cursor.style.display = 'inline-block';
+  typeIndex = 0;
+  clearInterval(typeInterval);
+
+  typeInterval = setInterval(() => {
+    if (typeIndex < fullText.length) {
+      el.textContent += fullText[typeIndex];
+      typeIndex++;
+      // Auto-scroll gently
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } else {
+      clearInterval(typeInterval);
+      cursor.style.display = 'none';
+      sig.style.opacity = '1';
+      btn.style.display = 'block';
+    }
+  }, 28);
+}
+
+// ─── SCROLL OBSERVER ────────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal-on-scroll');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Start typewriter when letter section is visible
+      if (e.target.closest('.typewriter-card') && !typewriterStarted) {
+        typewriterStarted = true;
+        setTimeout(startTypewriter, 600);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => observer.observe(el));
+
+// ─── SCRATCH CARD ───────────────────────────────────────────────────
+const scratchCanvas = document.getElementById('scratchCanvas');
+const scratchReveal = document.getElementById('scratchReveal');
+const scratchHint = document.getElementById('scratchHint');
+const scratchDone = document.getElementById('scratchDone');
+const sCtx = scratchCanvas.getContext('2d');
+
+function initScratch() {
+  const rect = scratchReveal.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
+  scratchCanvas.width = w;
+  scratchCanvas.height = h;
+
+  // Draw blush gradient overlay
+  const grad = sCtx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#E8C8B8');
+  grad.addColorStop(0.4, '#D4A5A0');
+  grad.addColorStop(1, '#C97B6A');
+  sCtx.fillStyle = grad;
+  sCtx.fillRect(0, 0, w, h);
+
+  // Pattern dots
+  sCtx.globalAlpha = 0.12;
+  sCtx.fillStyle = '#3A2820';
+  for (let x = 20; x < w; x += 28) {
+    for (let y = 20; y < h; y += 28) {
+      sCtx.beginPath();
+      sCtx.arc(x, y, 2, 0, Math.PI*2);
+      sCtx.fill();
+    }
+  }
+  sCtx.globalAlpha = 1;
+
+  // Label
+  sCtx.fillStyle = 'rgba(255,255,255,0.85)';
+  sCtx.font = 'bold 13px Quattrocento Sans, sans-serif';
+  sCtx.textAlign = 'center';
+  sCtx.letterSpacing = '4px';
+  sCtx.fillText('SCRATCH HERE  ✦', w/2, h/2 - 14);
+  sCtx.font = '12px Quattrocento Sans, sans-serif';
+  sCtx.fillStyle = 'rgba(255,255,255,0.6)';
+  sCtx.fillText('a message awaits you', w/2, h/2 + 14);
+}
+
+let isScratching = false;
+let scratchedPixels = 0;
+let totalPixels = 0;
+let scratchComplete = false;
+
+function getPos(e, canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
+  };
+}
+
+function scratch(x, y) {
+  sCtx.globalCompositeOperation = 'destination-out';
+  sCtx.beginPath();
+  sCtx.arc(x, y, 28, 0, Math.PI*2);
+  sCtx.fill();
+  sCtx.globalCompositeOperation = 'source-over';
+  checkScratch();
+}
+
+function checkScratch() {
+  if (scratchComplete) return;
+  const data = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+  let cleared = 0;
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] === 0) cleared++;
+  }
+  const pct = cleared / (data.length / 4);
+  if (pct > 0.55) {
+    scratchComplete = true;
+    sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    scratchCanvas.style.transition = 'opacity 0.6s ease';
+    scratchCanvas.style.opacity = '0';
+    scratchHint.style.display = 'none';
+    scratchDone.style.opacity = '1';
+    spawnConfetti(window.innerWidth/2, window.innerHeight/2 - 100, 30);
+  }
+}
+
+scratchCanvas.addEventListener('mousedown', e => { isScratching = true; scratch(...Object.values(getPos(e, scratchCanvas))); });
+scratchCanvas.addEventListener('mousemove', e => { if (isScratching) scratch(...Object.values(getPos(e, scratchCanvas))); });
+scratchCanvas.addEventListener('mouseup', () => isScratching = false);
+scratchCanvas.addEventListener('touchstart', e => { e.preventDefault(); isScratching = true; scratch(...Object.values(getPos(e, scratchCanvas))); }, { passive: false });
+scratchCanvas.addEventListener('touchmove', e => { e.preventDefault(); if (isScratching) scratch(...Object.values(getPos(e, scratchCanvas))); }, { passive: false });
+scratchCanvas.addEventListener('touchend', () => isScratching = false);
+
+// Init scratch after fonts/layout
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    initScratch();
+  }, 300);
+});
+window.addEventListener('resize', () => {
+  setTimeout(initScratch, 200);
+});
+</script>
+</body>
+</html>
